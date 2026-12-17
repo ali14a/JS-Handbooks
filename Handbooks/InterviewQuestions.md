@@ -3839,3 +3839,95 @@ const Greeting: React.FC<Props> = ({ name, age }) => {
 - UI updates are optimized for mobile performance.
 
 ---
+
+# diference beween arrow functions and regular functions
+
+### **1. What is the New Architecture in React Native?**
+
+The New Architecture in React Native introduces a more efficient way to bridge JavaScript and native code using **Fabric** and **TurboModules**.
+
+#### **Key Components**:
+
+1. **Fabric**: A new rendering system that improves UI rendering performance.
+2. **TurboModules**: A new way to load native modules lazily, reducing startup time.
+3. **JSI (JavaScript Interface)**: Replaces the traditional bridge for faster communication between JavaScript and native code.
+
+#### **Advantages**:
+
+- Improved performance and reduced latency.
+- Better memory management.
+- Enhanced developer experience with modern tools.
+
+#### **Key Points**:
+
+- The New Architecture is optional and requires migration for existing apps.
+- It is designed to work seamlessly with the existing React Native ecosystem.
+
+---
+
+### **2. What is Jest, and why is it used in React Native?**
+
+Jest is a JavaScript testing framework developed by Facebook. It is widely used for testing React and React Native applications.
+
+#### **Key Features**:
+
+1. **Snapshot Testing**: Captures the rendered output of components and compares it to a saved snapshot.
+2. **Mocking**: Easily mock functions, modules, and timers.
+3. **Code Coverage**: Provides detailed coverage reports.
+4. **Fast and Parallel Testing**: Runs tests in parallel for faster execution.
+
+#### **Example**:
+
+```javascript
+import React from "react";
+import { render } from "@testing-library/react-native";
+import MyComponent from "./MyComponent";
+
+test("renders correctly", () => {
+  const { getByText } = render(<MyComponent />);
+  expect(getByText("Hello, World!")).toBeTruthy();
+});
+```
+
+#### **Why Use Jest in React Native?**:
+
+- Simplifies testing with built-in tools for React Native.
+- Provides a robust ecosystem for unit, integration, and snapshot testing.
+
+---
+
+### **3. What is CodePush, and how does it work for OTA (Over-the-Air) updates?**
+
+CodePush is a service by Microsoft that enables over-the-air (OTA) updates for React Native apps. It allows developers to update JavaScript code and assets without requiring users to download a new version from the app store.
+
+#### **How It Works**:
+
+1. **Install CodePush**:
+   - Use the `react-native-code-push` library to integrate CodePush into your app.
+2. **Deploy Updates**:
+   - Push updates to the CodePush server using the `code-push` CLI.
+3. **Fetch Updates**:
+   - The app checks for updates on the CodePush server and downloads them if available.
+4. **Apply Updates**:
+   - Updates are applied either immediately or on the next app restart, depending on the configuration.
+
+#### **Example**:
+
+```javascript
+import codePush from "react-native-code-push";
+
+class App extends React.Component {
+  render() {
+    return <MainApp />;
+  }
+}
+
+export default codePush(App);
+```
+
+#### **Key Points**:
+
+- CodePush can only update JavaScript and assets, not native code.
+- Ensure updates comply with app store guidelines.
+
+---

@@ -29,14 +29,16 @@ TODO: Event Loop, Promises
 
 `The Temporal Dead Zone (TDZ) is the period between the hoisting of a variable and its initialization, during which accessing the variable results in a ReferenceError. This happens with let and const, but not with var.`
 
-````console.log(a); // ✅ undefined (var is hoisted)
+```
+console.log(a); // ✅ undefined (var is hoisted)
 var a = 10;
 
 console.log(b); // ❌ ReferenceError (b is in TDZ)
 let b = 20;
 
 console.log(c); // ❌ ReferenceError (c is in TDZ)
-const c = 30;```
+const c = 30;
+```
 
 🔹 Why is TDZ Important?
 ✅ Helps prevent accidental access to uninitialized variables.
@@ -44,14 +46,17 @@ const c = 30;```
 ✅ Ensures const variables never change before initialization.
 
 ✔ let and const are hoisted, but they stay in the Temporal Dead Zone until initialization.
+
 ✔ var is hoisted and initialized to undefined, making it accessible before declaration.
 
-The spread operator (...) is used to expand elements of an array or object into individual elements. It’s often used for copying, merging, and passing arguments to functions.
+
+`The spread operator (...) is used to expand elements of an array or object into individual elements. It’s often used for copying, merging, and passing arguments to functions.`
 
 Summary: Spread (...) expands elements of an array/object.
 
 Copying and merging
-```const obj1 = { name: "Alice", age: 25 };
+```
+const obj1 = { name: "Alice", age: 25 };
 const obj2 = { country: "India" };
 const mergedObj = { ...obj1, ...obj2 };
 console.log(mergedObj); // { name: "Alice", age: 25, country: "India" }
@@ -59,7 +64,8 @@ console.log(mergedObj); // { name: "Alice", age: 25, country: "India" }
 
 Passing Arguments to a Function
 
-```function sum(x, y, z) {
+```
+function sum(x, y, z) {
   return x + y + z;
 }
 
@@ -70,13 +76,13 @@ console.log(sum(...numbers)); // 6
 The rest operator (...) is the opposite of the spread operator. Instead of expanding, it collects multiple values into an array. It is used in function parameters to accept an indefinite number of arguments.
 Collecting Function Arguments
 
-```function sum(...numbers) {
+```
+function sum(...numbers) {
   return numbers.reduce((total, num) => total + num, 0);
 }
-
-Summary: Rest (...) collects multiple values into an array/object.
 console.log(sum(1, 2, 3, 4, 5)); // 15
 ```
+Summary: Rest (...) collects multiple values into an array/object.
 
 Rest with Object Destructuring
 
